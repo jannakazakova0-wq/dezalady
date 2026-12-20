@@ -2,13 +2,9 @@ services:
   - type: web
     name: deza-lady
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: node server.js
-    disk:
-      name: data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: 22
@@ -16,8 +12,6 @@ services:
         value: production
       - key: TZ
         value: Asia/Tashkent
-      - key: DB_FILE
-        value: /var/data/deza.db
       - key: ADMIN_PASS
         sync: false
       - key: TG_TOKEN
