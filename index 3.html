@@ -1,0 +1,136 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEZA LADY — салон красоты и магазин</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--paper:#faf6f1;--pink:#f3d9dd;--rose:#c98d97;--line:#e6ddd3}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(34px,6vw,56px);margin:28px 0 16px}h2{font-size:30px;margin:46px 0 16px}h3{font-size:22px}
+a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 20px}.narrow{max-width:560px}.center{text-align:center;padding:60px 20px}.left{text-align:left;margin:20px 0}
+header{position:sticky;top:0;z-index:5;background:#faf6f1ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:22px;min-height:62px}
+.logo{font-size:26px;letter-spacing:.2em;text-decoration:none;white-space:nowrap}.logo i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rose);margin:0 .4em .25em}
+nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;margin-left:auto;scrollbar-width:none}
+nav a{text-decoration:none;font-size:14px;border-bottom:1px solid transparent}nav a.on,nav a:hover{border-color:var(--ink)}
+.hero{background:linear-gradient(135deg,#000 55%,#5b3a40);color:#fff;padding:96px 0}.hero h1{font-size:clamp(44px,10vw,96px);margin-top:0}.hero p{max-width:480px;opacity:.85}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.btn,button.sm{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px 26px;border-radius:99px;font:inherit;cursor:pointer;text-decoration:none;transition:.25s}
+.btn:hover{transform:translateY(-2px)}.btn.pink{background:var(--pink);color:#000;border-color:var(--pink)}.btn.ghost{background:transparent;color:inherit;border-color:currentColor}.btn.on{background:var(--pink);color:#000}
+button.sm{padding:4px 14px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line)}.pad{padding:22px}.card .pad .btn{margin-top:8px}
+.rel{position:relative}.fav{position:absolute;top:10px;right:10px;border:0;background:#fffc;width:36px;height:36px;border-radius:50%;cursor:pointer;color:#bbb}.fav.on{color:#d1495b}
+.ph{aspect-ratio:4/5;background:linear-gradient(160deg,var(--pink),#e9d8c4);display:grid;place-items:center;font:600 56px 'Cormorant Garamond',serif;color:#fff}.ph img{width:100%;height:100%;object-fit:cover}
+.price{font-weight:500;margin:6px 0}.muted{opacity:.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}.form{display:grid;gap:10px;margin:14px 0}label{display:block;margin:18px 0 6px;font-size:13px;opacity:.7}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.line{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}.line>b{flex:1;min-width:150px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:50%;cursor:pointer}.qty{margin:0 8px}.x{background:none;border:0;cursor:pointer;font-size:16px}
+.tag{font-style:normal;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--pink)}.tag.confirmed,.tag.done{background:#cfe8d5}.tag.cancelled{background:#ddd}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.calh button{border:0;background:none;font-size:22px;cursor:pointer;padding:0 12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal i{font-size:12px;opacity:.5;font-style:normal}
+.day{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:50%;cursor:pointer;font:inherit}.day:disabled{opacity:.25;cursor:default}.day.on,.chip.on{background:var(--ink);color:#fff}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{padding:8px 16px;border:1px solid var(--ink);border-radius:99px;background:#fff;cursor:pointer;font:inherit}
+#t{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:9}#t.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:70px;padding:30px 20px;text-align:center;background:var(--ink);color:#fff;font-size:13px}footer a{margin:0 8px}
+@keyframes in{from{opacity:0}}main>*{animation:in .45s both}
+@media(max-width:700px){.two,.tools{grid-template-columns:1fr}.hero{padding:60px 0}.bar{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap bar"><a class="logo" href="#/">DEZA<i></i>LADY</a><nav>
+<a href="#/">Главная</a><a href="#/catalog">Каталог</a><a href="#/services">Услуги</a><a href="#/book">Запись</a><a href="#/about">О нас</a><a href="#/contacts">Контакты</a><a href="#/account">Кабинет</a><a id="adm" href="#/admin" hidden>Админ</a><a href="#/cart">Корзина (<b id="cc">0</b>)</a></nav></div></header>
+<main></main><footer>© DEZA LADY · <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></footer><div id="t"></div>
+<script>
+const $ = s => document.querySelector(s), main = h => $('main').innerHTML = h, R = Object.create(null);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const uzs = n => new Intl.NumberFormat('ru-RU').format(n) + ' сум';
+const api = (u, d) => fetch('/api/' + u, d ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) } : {}).then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.error); return j; });
+const ls = (k, d) => { try { return JSON.parse(localStorage[k]) } catch { return d } };
+let D, ME, cart = ls('cart', {}), fav = ls('fav', []), B = {}, F = { q: '', c: '', s: '' };
+const save = () => { localStorage.cart = JSON.stringify(cart); localStorage.fav = JSON.stringify(fav) };
+const toast = m => { const t = $('#t'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2600) };
+const ST = { new: 'Ожидает', confirmed: 'Подтверждена', cancelled: 'Отменена' }, OS = { new: 'Новый', done: 'Выполнен' };
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+const img = p => `<div class="ph">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : esc(p.name[0])}</div>`;
+const card = p => `<div class="card"><div class="rel"><a href="#/p/${p.id}">${img(p)}</a><button class="fav ${fav.includes(p.id) ? 'on' : ''}" onclick="tf(${p.id},this)" aria-label="Избранное">♥</button></div><div class="pad"><h3>${esc(p.name)}</h3><p class="muted">${esc(p.category)}</p><p class="price">${uzs(p.price)}</p><button class="btn" onclick="add(${p.id})">В корзину</button></div></div>`;
+const svc = s => `<div class="card pad"><h3>${esc(s.name)}</h3><p>${esc(s.descr)}</p><p class="price">${uzs(s.price)} · ${s.duration} мин</p><a class="btn" href="#/book" onclick="B={service:${s.id}}">Записаться</a></div>`;
+const contacts = () => `<h2>Контакты</h2><p>Ташкент, ул. Примерная, 1</p><p>+998 90 000 00 00</p><p>Ежедневно 09:00–19:00</p><div class="row"><a class="btn" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://t.me/" target="_blank" rel="noopener">Telegram</a></div>`;
+const tf = (id, b) => { fav = fav.includes(id) ? fav.filter(x => x != id) : [...fav, id]; save(); b.classList.toggle('on') };
+const add = id => { cart[id] = (cart[id] || 0) + 1; save(); nav(); toast('Добавлено в корзину') };
+const qty = (id, d) => { cart[id] = (cart[id] || 0) + d; if (cart[id] < 1) delete cart[id]; save(); route() };
+
+R.home = () => main(`<section class="hero"><div class="wrap"><h1>Красота, которая<br>вам к лицу</h1><p>Салон и бутик ухода. Выберите мастера и время — запись займёт минуту.</p><div class="row"><a class="btn pink" href="#/book">Записаться онлайн</a><a class="btn ghost" href="#/catalog">Перейти в каталог</a></div></div></section>
+<div class="wrap"><h2>Популярные услуги</h2><div class="grid">${D.services.slice(0, 3).map(svc).join('')}</div>
+<h2>Популярные товары</h2><div class="grid">${D.products.slice(0, 4).map(card).join('')}</div>
+<h2>Новинки</h2><div class="grid">${[...D.products].reverse().slice(0, 4).map(card).join('')}</div>
+<h2>Почему DEZA LADY</h2><div class="grid">${[['Опытные мастера', 'Каждый специалист ведёт свой график — вы видите только реально свободное время.'], ['Проверенные материалы', 'Работаем и продаём только то, что используем сами.'], ['Запись без звонков', 'Подтверждение, перенос и отмена — в личном кабинете.']].map(([a, b]) => `<div class="card pad"><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>
+<h2>Отзывы</h2><div class="grid">${[['Амина', 'Идеальный маникюр и спокойная атмосфера.'], ['Лола', 'Записалась онлайн за минуту, всё прошло вовремя.'], ['Севара', 'Сыворотка из магазина — находка месяца.']].map(([a, b]) => `<div class="card pad"><p>«${b}»</p><p class="muted">${a}</p></div>`).join('')}</div>${contacts()}</div>`);
+
+R.catalog = () => { main(`<div class="wrap"><h1>Каталог</h1><div class="tools"><input placeholder="Поиск по товарам" value="${esc(F.q)}" oninput="F.q=this.value;list()"><select onchange="F.c=this.value;list()"><option value="">Все категории</option>${[...new Set(D.products.map(p => p.category))].map(c => `<option ${F.c == c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><select onchange="F.s=this.value;list()"><option value="">Сортировка</option><option value="a" ${F.s == 'a' ? 'selected' : ''}>Сначала дешевле</option><option value="d" ${F.s == 'd' ? 'selected' : ''}>Сначала дороже</option></select></div><br><div id="list" class="grid"></div></div>`); list() };
+const list = () => { const a = D.products.filter(p => (!F.c || p.category === F.c) && (p.name + p.descr).toLowerCase().includes(F.q.toLowerCase())); if (F.s) a.sort((x, y) => F.s == 'a' ? x.price - y.price : y.price - x.price); $('#list').innerHTML = a.map(card).join('') || '<p>Ничего не найдено. Измените запрос или категорию.</p>' };
+R.p = id => { const p = D.products.find(x => x.id == id); if (!p) return R.catalog(); main(`<div class="wrap two"><div class="card" style="margin-top:28px">${img(p)}</div><div><p class="muted">${esc(p.category)}</p><h1 style="margin-top:4px">${esc(p.name)}</h1><p class="price">${uzs(p.price)}</p><p>${esc(p.descr)}</p><div class="row"><button class="btn" onclick="add(${p.id})">В корзину</button><button class="btn ghost ${fav.includes(p.id) ? 'on' : ''}" onclick="tf(${p.id},this)">♥ В избранное</button></div></div></div>`) };
+
+R.cart = () => { const L = Object.entries(cart).map(([id, n]) => [D.products.find(p => p.id == id), n]).filter(([p]) => p), T = L.reduce((s, [p, n]) => s + p.price * n, 0);
+  main(`<div class="wrap narrow" style="max-width:800px"><h1>Корзина</h1>${L.length ? `${L.map(([p, n]) => `<div class="line"><b>${esc(p.name)}</b><span>${uzs(p.price)}</span><span class="qty"><button onclick="qty(${p.id},-1)">−</button> ${n} <button onclick="qty(${p.id},1)">+</button></span><button class="x" onclick="qty(${p.id},-99)" aria-label="Удалить">✕</button></div>`).join('')}<h2>Итого: ${uzs(T)}</h2><form class="card pad form" onsubmit="order(event)"><input name="name" placeholder="Имя" required value="${esc(ME?.name)}"><input name="phone" placeholder="Телефон" required value="${esc(ME?.phone == 'admin' ? '' : ME?.phone)}"><input name="address" placeholder="Адрес доставки" required><button class="btn">Оформить заказ</button></form>` : '<p>Корзина пуста. <a href="#/catalog"><u>Перейти в каталог</u></a></p>'}</div>`) };
+const order = async e => { e.preventDefault(); try { const r = await api('order', { ...Object.fromEntries(new FormData(e.target)), items: Object.entries(cart).map(([id, qty]) => ({ id: +id, qty })) }); cart = {}; save(); nav(); main(`<div class="wrap center"><h1>Заказ принят</h1><p>Номер заказа: ${r.id}. Сумма: ${uzs(r.total)}. Мы позвоним вам для подтверждения.</p><div class="row" style="justify-content:center"><a class="btn" href="#/catalog">Продолжить покупки</a></div></div>`) } catch (x) { toast(x.message) } };
+
+R.services = () => main(`<div class="wrap"><h1>Услуги</h1><div class="grid">${D.services.map(svc).join('')}</div></div>`);
+R.about = () => main(`<div class="wrap narrow"><h1>О нас</h1><p>DEZA LADY — это салон красоты и бутик ухода в одном месте. Мы собрали команду мастеров, которые работают с проверенными материалами, и подбираем уход под каждого клиента.</p><p style="margin-top:12px">Записывайтесь онлайн, выбирайте мастера и время, а понравившуюся косметику заказывайте с доставкой.</p><div class="row"><a class="btn" href="#/book">Записаться онлайн</a></div></div>`);
+R.contacts = () => main(`<div class="wrap">${contacts()}</div>`);
+
+// ---------- Запись ----------
+R.book = () => { const mv = B.move, s = D.services.find(x => x.id == B.service), st = D.staff.filter(x => s && x.services.includes(s.id));
+  main(`<div class="wrap narrow"><h1>${mv ? 'Перенос записи' : 'Онлайн-запись'}</h1>
+<label>Услуга</label><select ${mv ? 'disabled' : ''} onchange="B={service:+this.value};R.book()"><option value="">Выберите услугу</option>${D.services.map(x => `<option value="${x.id}" ${x.id == B.service ? 'selected' : ''}>${esc(x.name)} — ${uzs(x.price)}, ${x.duration} мин</option>`).join('')}</select>
+${s ? `<p class="muted">${esc(s.descr)}</p><label>Специалист</label><select ${mv ? 'disabled' : ''} onchange="B.staff=+this.value;B.date=B.time=null;R.book()"><option value="">Выберите специалиста</option>${st.map(x => `<option value="${x.id}" ${x.id == B.staff ? 'selected' : ''}>${esc(x.name)} — ${esc(x.role)}</option>`).join('')}</select>` : ''}
+${B.staff ? '<label>Дата и время</label><div id="cal"></div><div id="times" class="times"></div>' : ''}<div id="fin"></div></div>`);
+  if (B.staff) { cal(); if (B.date) times() } };
+const cal = () => { const n = new Date(); B.m ??= new Date(n.getFullYear(), n.getMonth(), 1).getTime(); const m = new Date(B.m), first = (m.getDay() + 6) % 7, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), today = new Date().setHours(0, 0, 0, 0);
+  let h = `<div class="calh"><button onclick="mon(-1)" aria-label="Назад">‹</button><b>${m.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}</b><button onclick="mon(1)" aria-label="Вперёд">›</button></div><div class="cal">${'Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(d => `<i>${d}</i>`).join('')}${'<span></span>'.repeat(first)}`;
+  for (let d = 1; d <= days; d++) { const dt = new Date(m.getFullYear(), m.getMonth(), d), iso = ymd(dt); h += `<button class="day ${B.date == iso ? 'on' : ''}" ${dt < today ? 'disabled' : ''} onclick="pick('${iso}')">${d}</button>` }
+  $('#cal').innerHTML = h + '</div>' };
+const mon = d => { const m = new Date(B.m); B.m = new Date(m.getFullYear(), m.getMonth() + d, 1).getTime(); cal() };
+const pick = async d => { B.date = d; B.time = null; cal(); await times() };
+const times = async () => { const r = await api(`slots?service=${B.service}&staff=${B.staff}&date=${B.date}`); $('#times').innerHTML = r.length ? r.map(t => `<button class="chip ${B.time == t ? 'on' : ''}" onclick="B.time='${t}';times()">${t}</button>`).join('') : '<p class="muted">На эту дату нет свободного времени. Выберите другой день.</p>'; fin() };
+const fin = () => { $('#fin').innerHTML = !B.time ? '' : B.move ? `<button class="btn" onclick="doMove()">Перенести на ${B.date}, ${B.time}</button>` : `<form class="form" onsubmit="doBook(event)"><input name="name" placeholder="Ваше имя" required value="${esc(ME?.name)}"><input name="phone" placeholder="Телефон" required value="${esc(ME?.phone == 'admin' ? '' : ME?.phone)}"><button class="btn">Подтвердить запись</button></form>` };
+const doBook = async e => { e.preventDefault(); try { const r = await api('book', { ...Object.fromEntries(new FormData(e.target)), service_id: B.service, staff_id: B.staff, date: B.date, time: B.time }), s = D.services.find(x => x.id == B.service), st = D.staff.find(x => x.id == B.staff); B = {};
+  main(`<div class="wrap center"><h1>Вы записаны</h1><div class="card pad left" style="max-width:420px;margin:20px auto"><h3>${esc(s.name)}</h3><p>Специалист: ${esc(st.name)}</p><p>${r.date}, ${r.time} (${s.duration} мин)</p><p>Стоимость: ${uzs(s.price)}</p><p class="muted">Запись № ${r.id}</p></div><p>Отменить или перенести запись можно в личном кабинете.</p><div class="row" style="justify-content:center"><a class="btn" href="#/account">Личный кабинет</a></div></div>`) } catch (x) { toast(x.message); if (B.date) times() } };
+const doMove = async () => { try { await api('appt/move', { id: B.move, date: B.date, time: B.time }); const back = B.back; B = {}; toast('Запись перенесена'); location.hash = back } catch (x) { toast(x.message); times() } };
+const mv = (id, sv, st, back) => { B = { move: id, service: sv, staff: st, back }; location.hash = '#/book' };
+
+// ---------- Кабинет ----------
+const authForm = t => main(`<div class="wrap narrow"><h1>${t}</h1><form class="card pad form" onsubmit="auth(event,'login')"><h3>Вход</h3><input name="phone" placeholder="Телефон" required><input name="password" type="password" placeholder="Пароль" required><button class="btn">Войти</button></form><form class="card pad form" onsubmit="auth(event,'register')"><h3>Регистрация</h3><input name="name" placeholder="Имя" required><input name="phone" placeholder="Телефон" required><input name="password" type="password" minlength="6" placeholder="Пароль от 6 символов" required><button class="btn">Создать аккаунт</button></form></div>`);
+const auth = async (e, k) => { e.preventDefault(); try { await api(k, Object.fromEntries(new FormData(e.target))); await boot(); route() } catch (x) { toast(x.message) } };
+const logout = async () => { await api('logout', {}); ME = null; nav(); location.hash = '#/' };
+const cancel = async id => { if (!confirm('Отменить запись?')) return; try { await api('appt/cancel', { id }); toast('Запись отменена'); route() } catch (x) { toast(x.message) } };
+const prof = async e => { e.preventDefault(); try { await api('profile', Object.fromEntries(new FormData(e.target))); await boot(); toast('Сохранено'); route() } catch (x) { toast(x.message) } };
+R.account = async () => { const d = await api('me'); ME = d.user; if (!ME) return authForm('Личный кабинет');
+  main(`<div class="wrap"><h1>Здравствуйте, ${esc(ME.name)}</h1><button class="btn ghost" onclick="logout()">Выйти</button>
+<h2>Мои записи</h2>${d.appts.map(a => `<div class="line"><b>${esc(a.service)}</b><span>${a.date}, ${a.time}</span><span>${esc(a.staff)}</span><em class="tag ${a.status}">${ST[a.status]}</em>${a.status != 'cancelled' ? `<span><button class="sm" onclick="mv(${a.id},${a.service_id},${a.staff_id},'#/account')">Перенести</button> <button class="sm" onclick="cancel(${a.id})">Отменить</button></span>` : ''}</div>`).join('') || '<p>Записей пока нет. <a href="#/book"><u>Записаться</u></a></p>'}
+<h2>История заказов</h2>${d.orders.map(o => `<div class="line"><b>№${o.id}</b><span>${o.items.map(i => esc(i.name) + ' ×' + i.qty).join(', ')}</span><span>${uzs(o.total)}</span><em class="tag ${o.status}">${OS[o.status]}</em></div>`).join('') || '<p>Заказов пока нет.</p>'}
+<h2>Избранное</h2><div class="grid">${D.products.filter(p => fav.includes(p.id)).map(card).join('') || '<p>Нажмите ♥ на товаре, чтобы добавить его сюда.</p>'}</div>
+<h2>Контактные данные</h2><form class="card pad form" style="max-width:420px" onsubmit="prof(event)"><input name="name" value="${esc(ME.name)}" required><input name="phone" value="${esc(ME.phone)}" required><button class="btn">Сохранить</button></form></div>`) };
+
+// ---------- Админ-панель ----------
+const adm = async (u, d) => { try { await api(u, d); D = await api('data'); toast('Готово'); route() } catch (x) { toast(x.message) } };
+const edit = (u, id, f, t) => { const v = prompt(t); if (v) adm(u, { id, [f]: v }) };
+R.admin = async () => { const d = await api('me'); ME = d.user; if (ME?.role != 'admin') return authForm('Вход для администратора');
+  const a = await api('admin/all'), S = a.stats; let last;
+  const del = (u, id) => `<button class="x" onclick="confirm('Удалить?')&&adm('${u}',{id:${id}})" aria-label="Удалить">✕</button>`;
+  main(`<div class="wrap"><h1>Панель управления</h1>
+<div class="grid">${[['Записи', S.appts], ['Заказы', S.orders], ['Клиенты', S.clients], ['Сумма заказов', uzs(S.revenue)]].map(([k, v]) => `<div class="card pad"><p class="muted">${k}</p><h2 style="margin:0">${v}</h2></div>`).join('')}</div>
+<p class="muted" style="margin-top:14px">Популярные услуги: ${S.topServices.map(x => esc(x.name) + ' ×' + x.n).join(', ') || 'пока нет данных'}<br>Популярные товары: ${S.topProducts.map(x => esc(x[0]) + ' ×' + x[1]).join(', ') || 'пока нет данных'}</p>
+<h2>Записи по дням</h2>${a.appts.map(x => (x.date != last ? (last = x.date, `<h3 style="margin-top:18px">${x.date}</h3>`) : '') + `<div class="line"><b>${x.time} — ${esc(x.service)}</b><span>${esc(x.name)}, ${esc(x.phone)}</span><span>${esc(x.staff)}</span><em class="tag ${x.status}">${ST[x.status]}</em>${x.status != 'cancelled' ? `<span><button class="sm" onclick="adm('admin/appt',{id:${x.id},status:'confirmed'})">Подтвердить</button> <button class="sm" onclick="mv(${x.id},${x.service_id},${x.staff_id},'#/admin')">Перенести</button> <button class="sm" onclick="adm('admin/appt',{id:${x.id},status:'cancelled'})">Отменить</button></span>` : ''}</div>`).join('') || '<p>Записей пока нет.</p>'}
+<h2>Закрытые даты</h2><form class="row" onsubmit="event.preventDefault();adm('admin/closed',{date:this.date.value})"><input type="date" name="date" required style="width:auto"><button class="btn">Закрыть или открыть дату</button></form><p>${a.closed.join(', ') || 'Закрытых дат нет'}</p>
+<h2>Товары</h2><form class="card pad form" onsubmit="event.preventDefault();adm('admin/product',Object.fromEntries(new FormData(this)))"><input name="name" placeholder="Название" required><input name="category" placeholder="Категория" required><input name="price" type="number" min="0" placeholder="Цена, сум" required><input name="img" placeholder="Ссылка на фото (URL)"><input name="descr" placeholder="Описание"><button class="btn">Добавить товар</button></form>${D.products.map(p => `<div class="line"><b>${esc(p.name)}</b><span>${uzs(p.price)}</span><button class="sm" onclick="edit('admin/product',${p.id},'price','Новая цена, сум')">Цена</button><button class="sm" onclick="edit('admin/product',${p.id},'descr','Новое описание')">Описание</button>${del('admin/product-del', p.id)}</div>`).join('')}
+<h2>Услуги</h2><form class="card pad form" onsubmit="event.preventDefault();adm('admin/service',Object.fromEntries(new FormData(this)))"><input name="name" placeholder="Название" required><input name="price" type="number" min="0" placeholder="Цена, сум" required><input name="duration" type="number" min="30" step="30" placeholder="Длительность, мин" required><input name="descr" placeholder="Описание"><button class="btn">Добавить услугу</button></form>${D.services.map(s => `<div class="line"><b>${esc(s.name)}</b><span>${uzs(s.price)} · ${s.duration} мин</span><button class="sm" onclick="edit('admin/service',${s.id},'price','Новая цена, сум')">Цена</button><button class="sm" onclick="edit('admin/service',${s.id},'duration','Минут (кратно 30)')">Длительность</button>${del('admin/service-del', s.id)}</div>`).join('')}
+<h2>Заказы</h2>${a.orders.map(o => `<div class="line"><b>№${o.id}, ${esc(o.name)}, ${esc(o.phone)}</b><span>${esc(o.address)}</span><span>${o.items.map(i => esc(i.name) + ' ×' + i.qty).join(', ')}</span><span>${uzs(o.total)}</span><em class="tag ${o.status}">${OS[o.status]}</em>${o.status == 'new' ? `<button class="sm" onclick="adm('admin/order',{id:${o.id},status:'done'})">Выполнен</button>` : ''}</div>`).join('') || '<p>Заказов пока нет.</p>'}</div>`) };
+
+const nav = () => { $('#cc').textContent = Object.values(cart).reduce((a, b) => a + b, 0); $('#adm').hidden = ME?.role != 'admin' };
+function route() { const [pg = 'home', arg] = location.hash.replace(/^#\/?/, '').split('/'); (R[pg] || R.home)(arg); scrollTo(0, 0); nav(); document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') == '#/' + pg || (!pg && a.getAttribute('href') == '#/'))) }
+async function boot() { D = await api('data'); ME = (await api('me')).user; nav() }
+addEventListener('hashchange', route); boot().then(route).catch(() => main('<div class="wrap center"><h1>Сервер недоступен</h1><p>Запустите его командой: node server.js</p></div>'));
+</script></body></html>
